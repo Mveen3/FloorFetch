@@ -1,0 +1,164 @@
+[
+  {
+    "scenario": "42-remote-000",
+    "scenario_hash": "50203f8d7edaba1cc95594ddcff434cd06bdd76b50ec7130bc8790d9af54488e",
+    "object": "remote",
+    "policy": "fixed",
+    "success": true,
+    "outcome": "delivered",
+    "stage": "place",
+    "time_s": 37.08,
+    "path_m": 6.3959,
+    "observation_base_xy_m": null
+  },
+  {
+    "scenario": "42-remote-000",
+    "scenario_hash": "50203f8d7edaba1cc95594ddcff434cd06bdd76b50ec7130bc8790d9af54488e",
+    "object": "remote",
+    "policy": "depth_corrected",
+    "success": true,
+    "outcome": "delivered",
+    "stage": "place",
+    "time_s": 39.92,
+    "path_m": 6.4249,
+    "observation_base_xy_m": [
+      0.3848074522657648,
+      0.014473558627235369
+    ]
+  },
+  {
+    "scenario": "42-remote-001",
+    "scenario_hash": "da2c02e7c10650f4f92f92c3565ecf56dfaf934d92782f040b8df6456d5053e6",
+    "object": "remote",
+    "policy": "fixed",
+    "success": true,
+    "outcome": "delivered",
+    "stage": "place",
+    "time_s": 37.52,
+    "path_m": 6.6483,
+    "observation_base_xy_m": null
+  },
+  {
+    "scenario": "42-remote-001",
+    "scenario_hash": "da2c02e7c10650f4f92f92c3565ecf56dfaf934d92782f040b8df6456d5053e6",
+    "object": "remote",
+    "policy": "depth_corrected",
+    "success": true,
+    "outcome": "delivered",
+    "stage": "place",
+    "time_s": 42.36,
+    "path_m": 6.7062,
+    "observation_base_xy_m": [
+      0.34634424290153626,
+      0.02403982649890292
+    ]
+  },
+  {
+    "scenario": "42-carton-000",
+    "scenario_hash": "be4c030a869232a89363a402c93391a163aa771bc7897eac75eddc2e2bf85194",
+    "object": "carton",
+    "policy": "fixed",
+    "success": false,
+    "outcome": "lost_on_lift",
+    "stage": "lift",
+    "time_s": 18.92,
+    "path_m": 3.1548,
+    "observation_base_xy_m": null
+  },
+  {
+    "scenario": "42-carton-000",
+    "scenario_hash": "be4c030a869232a89363a402c93391a163aa771bc7897eac75eddc2e2bf85194",
+    "object": "carton",
+    "policy": "depth_corrected",
+    "success": true,
+    "outcome": "delivered",
+    "stage": "place",
+    "time_s": 39.96,
+    "path_m": 6.3746,
+    "observation_base_xy_m": [
+      0.4070725907514216,
+      0.03158414497247017
+    ]
+  },
+  {
+    "scenario": "42-carton-001",
+    "scenario_hash": "1a90d16608377d80baf87f4cc5336c62d9c78ded93836d3e5dd4c3693c6a3b09",
+    "object": "carton",
+    "policy": "fixed",
+    "success": false,
+    "outcome": "no_bilateral_grasp",
+    "stage": "grasp",
+    "time_s": 17.48,
+    "path_m": 3.2118,
+    "observation_base_xy_m": null
+  },
+  {
+    "scenario": "42-carton-001",
+    "scenario_hash": "1a90d16608377d80baf87f4cc5336c62d9c78ded93836d3e5dd4c3693c6a3b09",
+    "object": "carton",
+    "policy": "depth_corrected",
+    "success": true,
+    "outcome": "delivered",
+    "stage": "place",
+    "time_s": 39.72,
+    "path_m": 6.5168,
+    "observation_base_xy_m": [
+      0.4655984931451552,
+      -0.015563111977433602
+    ]
+  },
+  {
+    "scenario": "42-pencil_case-000",
+    "scenario_hash": "3aea45fc9239668d62703260b4396e24382744b499dee6850b429116920d78e9",
+    "object": "pencil_case",
+    "policy": "fixed",
+    "success": false,
+    "outcome": "lost_in_transit",
+    "stage": "carry",
+    "time_s": 27.44,
+    "path_m": 5.3829,
+    "observation_base_xy_m": null
+  },
+  {
+    "scenario": "42-pencil_case-000",
+    "scenario_hash": "3aea45fc9239668d62703260b4396e24382744b499dee6850b429116920d78e9",
+    "object": "pencil_case",
+    "policy": "depth_corrected",
+    "success": false,
+    "outcome": "lost_in_transit",
+    "stage": "carry",
+    "time_s": 30.6,
+    "path_m": 5.553,
+    "observation_base_xy_m": [
+      0.40873374860288536,
+      -0.047968961747482095
+    ]
+  },
+  {
+    "scenario": "42-pencil_case-001",
+    "scenario_hash": "9fb10f65324a33eff01b2c8720bb683dc0d09d25b9c9bf4ba5c772c055c78b21",
+    "object": "pencil_case",
+    "policy": "fixed",
+    "success": false,
+    "outcome": "lost_in_transit",
+    "stage": "carry",
+    "time_s": 26.36,
+    "path_m": 4.8172,
+    "observation_base_xy_m": null
+  },
+  {
+    "scenario": "42-pencil_case-001",
+    "scenario_hash": "9fb10f65324a33eff01b2c8720bb683dc0d09d25b9c9bf4ba5c772c055c78b21",
+    "object": "pencil_case",
+    "policy": "depth_corrected",
+    "success": false,
+    "outcome": "lost_in_transit",
+    "stage": "carry",
+    "time_s": 29.92,
+    "path_m": 4.9782,
+    "observation_base_xy_m": [
+      0.37988641122461086,
+      0.014509573850579346
+    ]
+  }
+]

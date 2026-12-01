@@ -1,0 +1,24 @@
+planner_server:
+  ros__parameters:
+    expected_planner_frequency: 1.0
+    planner_plugins: ["GridBased"]
+    GridBased:
+      plugin: "nav2_navfn_planner::NavfnPlanner"
+      tolerance: 0.03
+      use_astar: true
+      allow_unknown: false
+global_costmap:
+  global_costmap:
+    ros__parameters:
+      global_frame: map
+      # Planner-only deployment. Each request supplies its own stamped start.
+      robot_base_frame: map
+      resolution: 0.08
+      update_frequency: 10.0
+      publish_frequency: 1.0
+      robot_radius: 0.01
+      plugins: ["static_layer"]
+      static_layer:
+        plugin: "nav2_costmap_2d::StaticLayer"
+        map_topic: /floorfetch/map
+        map_subscribe_transient_local: true

@@ -1,0 +1,9 @@
+{
+  "source": "synthetic",
+  "parameter": "lift_joint_damping_N_s_per_m",
+  "fitted": 25.938222835707116,
+  "nominal": 13.0,
+  "train_rmse_m": 0.00016731885561613031,
+  "held_out_rmse_m": 0.00015439833618433705,
+  "nominal_held_out_rmse_m": 0.006335648132698495
+}

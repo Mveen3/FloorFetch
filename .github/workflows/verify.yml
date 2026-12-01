@@ -1,0 +1,40 @@
+name: Verify FloorFetch
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  simulation:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        shell: bash -el {0}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: conda-incubator/setup-miniconda@v3
+        with:
+          activate-environment: ml
+          environment-file: environment.yml
+          channel-priority: flexible
+      - run: make test
+      - run: python -m floorfetch validate examples/pilot --check-source
+  nav2:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        shell: bash -el {0}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ros-tooling/setup-ros@v0.7
+        with:
+          required-ros-distributions: jazzy
+      - run: sudo apt-get install -y ros-jazzy-nav2-planner ros-jazzy-nav2-navfn-planner ros-jazzy-nav2-lifecycle-manager ros-jazzy-launch-testing
+      - uses: conda-incubator/setup-miniconda@v3
+        with:
+          activate-environment: ml
+          python-version: "3.12"
+      - run: conda install -y numpy
+      - name: Exercise the Nav2 action against the room map
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          export PYTHONPATH="${PYTHONPATH}:/usr/lib/python3/dist-packages"
+          colcon build --base-paths ros2/floorfetch_control --cmake-args -DPython3_EXECUTABLE=/usr/bin/python3
+          source install/setup.bash
+          python "$(command -v launch_test)" ros2/check_planner.py

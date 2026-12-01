@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "source": "simulation",
+  "mujoco": "3.8.1",
+  "python": "3.12.13",
+  "numpy": "1.26.4",
+  "units": {
+    "length": "m",
+    "angle": "rad",
+    "time": "s",
+    "mass": "kg"
+  },
+  "frames": [
+    "map",
+    "base_link",
+    "wrist_view"
+  ],
+  "seed": 42,
+  "placements_per_object": 2,
+  "room": {
+    "id": "single-room-v1",
+    "bounds_m": [
+      -2.3,
+      -1.65,
+      2.3,
+      1.65
+    ],
+    "obstacle_xywh_m": [
+      0.0,
+      0.0,
+      0.42,
+      0.58
+    ],
+    "resolution_m": 0.08,
+    "footprint_radius_m": 0.48,
+    "tray_xy_m": [
+      -1.5,
+      -0.58
+    ],
+    "tray_half_size_m": [
+      0.16,
+      0.18
+    ],
+    "tray_top_m": 0.45,
+    "start_pose": [
+      -1.12,
+      -0.58,
+      0.0
+    ],
+    "reach_m": 0.38,
+    "control_period_s": 0.04,
+    "physics_period_s": 0.002
+  },
+  "objects_half_extents_m_and_mass_kg": {
+    "remote": [
+      0.056,
+      0.022,
+      0.015,
+      0.085
+    ],
+    "carton": [
+      0.04,
+      0.031,
+      0.035,
+      0.075
+    ],
+    "pencil_case": [
+      0.066,
+      0.025,
+      0.023,
+      0.1
+    ]
+  },
+  "object_geom_types": {
+    "remote": "box",
+    "carton": "box",
+    "pencil_case": "ellipsoid"
+  },
+  "planner": "RoomMap",
+  "input_sha256": {
+    "config/room.json": "b3f41f230bff99ee9f08b77fbc046843b4d50646b92f580beb240e24ca96b7bc",
+    "models/room.xml": "2d9bc7a6680579d6477691222eac451e4b9049e5a0bbaf57839179fc00b7d24c",
+    "cpp/controller.cpp": "bc70c7f0be26847be21f1da6cac8d0832d87fa8235e2d9b3c27158c2c8545655",
+    "cpp/controller.hpp": "d0a61cb5523c828b65a50255e73e5a90a591a374998c77fc016f56cfeacb67b1",
+    "floorfetch/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "floorfetch/__main__.py": "1dd552829ac3e2628c734a7afe7d0df051ff0be9392ab5db96393e1512a86cb9",
+    "floorfetch/calibration.py": "ca70cfcccb91575b21fbc591600668784c1e996045c7c57fdea323df15b1648f",
+    "floorfetch/control.py": "6b170a0dfee21bd080f221f779e909f300f42805fd1decd987a2a40ecaf1646e",
+    "floorfetch/dataset.py": "2feca57c334a1cef8b3dcf43cffa3d41c5a82f35642a3e9ccbb3e64a083153d6",
+    "floorfetch/mission.py": "77fdb08f46b6387557dd1f46bdba060ce78f161d80d7af71d042b6182c1854df",
+    "floorfetch/navigation.py": "eda45a92bc03879f1fb17d4420bf53b9dfa8a63bb5544f745513bbdb3ebc7c04",
+    "floorfetch/ros_bridge.py": "d0a3b657c78d7ec9369433f25ff985aef1c399d2bc9be45d58e25a5ba86bd007",
+    "floorfetch/scenarios.py": "9cd5e931d1b4a5bebea8e8a694002cc0729bde94e713a5b011cf36d40ecd5a5d",
+    "floorfetch/selection.py": "b5864ce8f9689568ed545dbc4988afcdc63986a8ab9e299bff3a24e131e2402c",
+    "floorfetch/simulator.py": "294a421386ec4136b406ced69f5d6b62975a95d96a3e9f33c94c0ed536d82a58"
+  },
+  "files_sha256": {
+    "scenarios.json": "49c0d686d3e545273fecbecc0ea45efbaf21ebde3a53c0cd69d5d64244a7b6bc",
+    "episodes.json": "9592e3bc690b3e9ecdc65041688349ca2c249bb33bba14d7005d36a1bf4d590b",
+    "traces.jsonl.gz": "1db2df97919f1a0152208d3a37a1b2c73d89cd15802f51b7ff0a5de7b10f6d2e",
+    "summary.json": "701176e7b34ec0a1ee3c17590fadaf64259cbf7b54f66af470840ce9d06d0f86"
+  }
+}

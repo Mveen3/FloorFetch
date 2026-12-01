@@ -1,0 +1,10 @@
+/build/
+/runs/
+__pycache__/
+.pytest_cache/
+*.pyc
+.env
+kaggle.json
+/install/
+/log/
+.ruff_cache/

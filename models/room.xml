@@ -1,0 +1,66 @@
+<mujoco model="FloorFetch">
+  <compiler angle="radian"/>
+  <option timestep="0.002" integrator="implicitfast" cone="elliptic" iterations="40"/>
+  <visual>
+    <global azimuth="125" elevation="-32"/>
+    <headlight ambient=".48 .48 .48" diffuse=".58 .58 .58" specular=".08 .08 .08"/>
+  </visual>
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1=".49 .61 .68" rgb2=".85 .89 .90" width="64" height="384"/>
+  </asset>
+  <default>
+    <geom condim="4" friction="1.1 0.005 0.0001" solref="0.008 1"/>
+    <joint damping="2" armature="0.005"/>
+  </default>
+  <worldbody>
+    <camera name="room_view" pos="0 0 3.4" xyaxes="1 0 0 0 1 0" fovy="54"/>
+    <light directional="true" pos="-1 -1 3" dir=".3 .3 -1" diffuse=".6 .6 .6" specular=".1 .1 .1"/>
+    <geom name="floor" type="plane" size="2.3 1.65 .05" rgba=".84 .86 .83 1"/>
+    <geom name="cabinet" type="box" size=".21 .29 .36" pos="0 0 .36" rgba=".27 .40 .42 1"/>
+    <geom name="tray" type="box" size=".16 .18 .012" pos="-1.5 -.58 .438" rgba=".20 .56 .49 1"/>
+    <body name="base">
+      <joint name="base_x" type="slide" axis="1 0 0" damping="0.5"/>
+      <joint name="base_y" type="slide" axis="0 1 0" damping="0.5"/>
+      <joint name="base_yaw" type="hinge" axis="0 0 1" damping="0.05"/>
+      <geom name="chassis" type="box" pos="0 0 .095" size=".14 .115 .075" rgba=".12 .26 .33 1"/>
+      <geom name="wheel_fl" type="cylinder" fromto=".09 .106 .065 .09 .14 .065" size=".06" mass=".001" contype="0" conaffinity="0" rgba=".09 .11 .12 1"/>
+      <geom name="wheel_fr" type="cylinder" fromto=".09 -.106 .065 .09 -.14 .065" size=".06" mass=".001" contype="0" conaffinity="0" rgba=".09 .11 .12 1"/>
+      <geom name="wheel_rl" type="cylinder" fromto="-.09 .106 .065 -.09 .14 .065" size=".06" mass=".001" contype="0" conaffinity="0" rgba=".09 .11 .12 1"/>
+      <geom name="wheel_rr" type="cylinder" fromto="-.09 -.106 .065 -.09 -.14 .065" size=".06" mass=".001" contype="0" conaffinity="0" rgba=".09 .11 .12 1"/>
+      <geom name="mast" type="box" pos=".09 0 .32" size=".025 .028 .30" rgba=".28 .35 .39 1"/>
+      <camera name="wrist_view" pos=".38 0 .68" xyaxes="1 0 0 0 1 0" fovy="45"/>
+      <body name="carriage" pos="0 0 .03">
+        <joint name="lift" type="slide" axis="0 0 1" range="-.012 .61" damping="13"/>
+        <geom name="beam" type="box" pos=".18 0 .045" size=".10 .025 .012" mass=".20" rgba=".80 .61 .29 1"/>
+        <body name="wrist" pos=".28 0 0">
+          <joint name="reach" type="slide" axis="1 0 0" range="-.01 .12" damping="6"/>
+          <geom name="slide_rod" type="box" pos="-.065 0 .045" size=".065 .013 .009" mass="0" contype="0" conaffinity="0" rgba=".64 .69 .71 1"/>
+          <geom name="palm" type="box" pos="0 0 .046" size=".032 .083 .012" mass=".12" rgba=".18 .26 .31 1"/>
+          <body name="left" pos="0 .069 0">
+            <joint name="left_jaw" type="slide" axis="0 -1 0" range="0 .066"/>
+            <geom type="box" pos="0 0 .025" size=".020 .004 .015" mass="0" contype="0" conaffinity="0" rgba=".38 .48 .51 1"/>
+            <geom name="left_pad" type="box" size=".038 .006 .014" mass=".04" rgba=".18 .53 .77 1"/>
+          </body>
+          <body name="right" pos="0 -.069 0">
+            <joint name="right_jaw" type="slide" axis="0 1 0" range="0 .066"/>
+            <geom type="box" pos="0 0 .025" size=".020 .004 .015" mass="0" contype="0" conaffinity="0" rgba=".38 .48 .51 1"/>
+            <geom name="right_pad" type="box" size=".038 .006 .014" mass=".04" rgba=".18 .53 .77 1"/>
+          </body>
+        </body>
+      </body>
+    </body>
+    <body name="item" pos="1.4 .4 .025">
+      <freejoint/>
+      <geom name="item_shape" type="box" size=".056 .022 .015" mass=".085" rgba=".91 .36 .19 1"/>
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="lift_target" joint="lift" kp="1800" ctrllimited="true" ctrlrange="-.012 .61"/>
+    <position name="reach_target" joint="reach" kp="650" ctrllimited="true" ctrlrange="-.01 .12"/>
+    <position name="left_target" joint="left_jaw" kp="600" forcerange="-12 12" ctrlrange="0 .066"/>
+    <position name="right_target" joint="right_jaw" kp="600" forcerange="-12 12" ctrlrange="0 .066"/>
+    <velocity name="drive_x" joint="base_x" kv="450" forcerange="-40 40"/>
+    <velocity name="drive_y" joint="base_y" kv="450" forcerange="-40 40"/>
+    <velocity name="turn" joint="base_yaw" kv="45" forcerange="-6 6"/>
+  </actuator>
+</mujoco>

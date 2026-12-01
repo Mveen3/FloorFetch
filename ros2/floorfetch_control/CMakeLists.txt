@@ -1,0 +1,20 @@
+cmake_minimum_required(VERSION 3.16)
+project(floorfetch_control)
+
+find_package(ament_cmake REQUIRED)
+find_package(geometry_msgs REQUIRED)
+find_package(rclcpp REQUIRED)
+find_package(rosidl_default_generators REQUIRED)
+rosidl_generate_interfaces(${PROJECT_NAME}
+  "srv/RefineParking.srv"
+  DEPENDENCIES geometry_msgs)
+set(core "${CMAKE_CURRENT_SOURCE_DIR}/../../cpp")
+add_executable(approach_server src/approach_server.cpp ${core}/controller.cpp)
+target_compile_features(approach_server PRIVATE cxx_std_17)
+target_include_directories(approach_server PRIVATE ${core})
+ament_target_dependencies(approach_server rclcpp geometry_msgs)
+rosidl_get_typesupport_target(typesupport ${PROJECT_NAME} "rosidl_typesupport_cpp")
+target_link_libraries(approach_server "${typesupport}")
+install(TARGETS approach_server DESTINATION lib/${PROJECT_NAME})
+ament_export_dependencies(rosidl_default_runtime)
+ament_package()

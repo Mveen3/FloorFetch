@@ -1,0 +1,30 @@
+{
+  "policies": {
+    "fixed": {
+      "deliveries": 2,
+      "attempts": 6,
+      "median_success_time_s": 37.3,
+      "outcomes": {
+        "delivered": 2,
+        "lost_on_lift": 1,
+        "no_bilateral_grasp": 1,
+        "lost_in_transit": 2
+      }
+    },
+    "depth_corrected": {
+      "deliveries": 4,
+      "attempts": 6,
+      "median_success_time_s": 39.94,
+      "outcomes": {
+        "delivered": 4,
+        "lost_in_transit": 2
+      }
+    }
+  },
+  "paired_outcomes": {
+    "both_delivered": 2,
+    "corrected_only": 2,
+    "both_failed": 2
+  },
+  "median_paired_time_delta_s": 3.84
+}

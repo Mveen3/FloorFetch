@@ -1,0 +1,7 @@
+geometry_msgs/PoseStamped base_pose
+geometry_msgs/PointStamped target_in_base
+float64 gripper_reach_m
+---
+bool accepted
+geometry_msgs/PoseStamped parking_pose
+string diagnostic
